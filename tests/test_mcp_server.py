@@ -25,7 +25,7 @@ from viridis_eco_funding.mcp_server import TOOL_NAMES, build_server, main  # noq
 from viridis_eco_funding.vergecommon import ReadOnlyVergeCommonClient  # noqa: E402
 
 EXPECTED = {"value_site", "explain_valuation", "verify_receipt", "simulate_pool", "simulate_ledger",
-            "describe_method"}
+            "screen_claim", "describe_method"}
 
 
 def call(server, name, args):

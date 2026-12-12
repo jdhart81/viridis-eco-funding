@@ -4,7 +4,7 @@
 
 > **NOTICE.** Any real funding pool needs legal review before money moves. This software holds, moves and releases no funds. It computes ecological measures and simulates pool rules. Viridis builds and licenses software only. Viridis never runs a co-op, holds funds or sells financial products.
 
-**Status:** v0.2.0. Public repository under the Apache-2.0 license. Not peer reviewed. The D-Score is under journal review. The intelligence bound is a **conjecture**, and every output that uses it says so.
+**Status:** v0.3.0. Public repository under the Apache-2.0 license. Not peer reviewed. The D-Score is under journal review. The intelligence bound is a **conjecture**, and every output that uses it says so.
 
 ## What it does
 
@@ -15,8 +15,9 @@
 | **Verification hook** (`make_receipt`, `verify_receipt`) | Sealed receipts that hold the normalized inputs, a SHA-256 digest of those inputs, the method version and the result. Anyone can re-run a receipt offline and get byte-identical output. A receipt can optionally bind a VergeCommon public project, read with a public GET only. |
 | **Pool design** (`simulate_pool`) | A schema and simulator for pledges, milestone releases and outcome-linked releases. Accounting uses integer minor units: releases plus remaining balance always equal pledges, and nothing is released without a met rule. It is a model only. There is no payment code. |
 | **Standing Ledger** (`simulate_ledger`) | An accounting simulation that keeps standing complexity on the books. Nodes (ecological or economic, on one ledger) sit in basins. Complexity standing at baseline is never assigned. Gain is recognised only after it persists. A node drawn below its recognised level carries a shortfall, and each period *shortfall = applied cover + open obligation*. Cover comes only from recognised gain in the same basin and the same or a higher condition class, and never for an irreversible node. The integer rules are machine-checked in Lean 4 ([`proofs/`](proofs/README.md)). |
-| **MCP server** (`vef-mcp`) | Six read-only tools: `value_site`, `explain_valuation`, `verify_receipt`, `simulate_pool`, `simulate_ledger`, `describe_method`. Runs over stdio or Streamable HTTP. Agents can start from [`llms.txt`](llms.txt) and [`AGENTS.md`](AGENTS.md). |
-| **Viridis fleet mount** (`adapters/mcp_server.py`) | The same six tools, packaged for the Viridis agent gateway at `/eco-funding/mcp`, as a declared **free rail**. Success envelopes teach `next_steps` edges to the notary, regulatory-radar and ghg-ledger mounts. It passes the fleet's admission invariants AA1–AA7 (`tests/test_fleet_admission.py`). See [`deploy/fleet/MOUNT.md`](deploy/fleet/MOUNT.md). |
+| **Claim screen** (`screen_claim`) | Checks a cover claim (schema `vef-claim/0.1`): may gain at one node answer for a loss at another? It runs the Standing Ledger on the two nodes with and without the claimed cover and reports same basin, like for like, an irreplaceable target, persisted gain (degrading and restoring earns nothing) and over-claiming, with a verdict and the admissible amount. Screening only: not an audit, a rating or legal advice. |
+| **MCP server** (`vef-mcp`) | Seven read-only tools: `value_site`, `explain_valuation`, `verify_receipt`, `simulate_pool`, `simulate_ledger`, `screen_claim`, `describe_method`. Runs over stdio or Streamable HTTP. Agents can start from [`llms.txt`](llms.txt) and [`AGENTS.md`](AGENTS.md). |
+| **Viridis fleet mount** (`adapters/mcp_server.py`) | The same seven tools, packaged for the Viridis agent gateway at `/eco-funding/mcp`, as a declared **free rail**. Success envelopes teach `next_steps` edges to the notary, regulatory-radar and ghg-ledger mounts. It passes the fleet's admission invariants AA1–AA7 (`tests/test_fleet_admission.py`). See [`deploy/fleet/MOUNT.md`](deploy/fleet/MOUNT.md). |
 
 ## Quick start
 

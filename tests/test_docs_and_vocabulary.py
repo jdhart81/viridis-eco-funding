@@ -93,7 +93,7 @@ def test_agent_discovery_files():
     llms = (ROOT / "llms.txt").read_text()
     assert llms.startswith("# viridis-eco-funding")
     for tool in ("value_site", "explain_valuation", "verify_receipt", "simulate_pool", "simulate_ledger",
-                 "describe_method"):
+                 "screen_claim", "describe_method"):
         assert tool in llms and tool in (ROOT / "AGENTS.md").read_text()
 
 

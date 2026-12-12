@@ -79,6 +79,8 @@ def test_AA4_every_success_envelope_teaches_edges(action, woodland_site, example
         "describe_method": {},
         "simulate_ledger": {key: value for key, value in json.loads(
             (ROOT / "examples" / "data" / "valley_ledger_SYNTHETIC.json").read_text()).items()},
+        "screen_claim": json.loads(
+            (ROOT / "examples" / "data" / "wetland_claim_SYNTHETIC.json").read_text()),
     }
     out = asyncio.run(core.process({"action": action, **payloads[action]}))
     assert out["status"] == "ok", out

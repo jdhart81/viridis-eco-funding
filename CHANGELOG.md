@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 (2026-12-12)
+
+Claim screen (schema `vef-claim/0.1`). Additive: no valuation formula, constant or default changed, so `vef-method/0.1.0` and every existing receipt are unaffected, and the ledger rules are unchanged.
+
+- `ledger/screen.py`: `screen_claim` builds a two-node Standing Ledger from a cover claim and runs `simulate_ledger` with and without the claimed cover. It reports same basin, like for like, an irreplaceable target, persisted gain, an uncovered shortfall and over-claiming, with a verdict and the admissible amount. It adds no ledger math.
+- Seventh read-only MCP tool `screen_claim`; example `examples/data/wetland_claim_SYNTHETIC.json`; `tests/test_claim_screen.py`.
+- Two of the ledger's rules were sealed and proved in the public Viridis research record on 2026-12-12: `P29.StandingRatchet` (L1, L3, L7) and `P29.LikeForLikeCover` (L4, L5, L6). See github.com/jdhart81/viridis-research, `lean/ViridisStatements/P29`.
+
 ## 0.2.0 (2026-12-12)
 
 - Live on the Viridis fleet since 2026-11-07 at `https://mcp.viridisconservation.com/eco-funding/mcp` (free rail).

@@ -55,6 +55,7 @@ Read this before using any output to inform a decision about land, people or mon
 - **Attribution is not modelled.** A shortfall sits on the node that fell. Which actor caused it is outside v0.1.
 - **Like for like is coarse.** Five condition classes and a basin boundary stand in for ecological equivalence. Two class-4 sites in one basin can still differ in everything that matters.
 - **Distinct complexity is a diagnostic.** It is not proven monotone under arbitrary similarity data, pairs with no similarity given count as redundant, and it is not part of K.
+- **A claim screen is not a certification.** `screen_claim` checks one claim against the ledger rules for the readings and attributes given. It sees only the two nodes in the claim, so other gains and losses in the same basin, which change what is left to cover, are invisible to it; run the whole basin with `simulate_ledger` for that. An `admissible` verdict does not verify any reading, does not rate or certify a credit, offset or contract, and is not legal advice.
 - **Flow diagnostics assume steady state.** The cycling index is approximate when inflows and outflows differ, and it is undefined for a loop with no way out.
 
 ## Scope of v0.1

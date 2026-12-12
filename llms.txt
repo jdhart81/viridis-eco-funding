@@ -19,6 +19,7 @@ Method version: vef-method/0.1.0. Fleet endpoint: https://mcp.viridisconservatio
 - verify_receipt: re-run a receipt offline and check its digests (shows reproducibility, not truth of inputs)
 - simulate_pool: simulate pledges and release rules (schema vef-pool/0.1); simulation only
 - simulate_ledger: run the Standing Ledger (schema vef-ledger/0.1) over ecological and economic nodes in basins; standing complexity stays on the books, only gain that persists is recognised, and shortfall = applied cover + open obligation; accounting simulation only
+- screen_claim: screen a cover claim (schema vef-claim/0.1): may gain at one node answer for a loss at another under the Standing Ledger rules; gives a verdict, the admissible amount and the ledger rows behind each finding; screening only
 
 ## Examples
 
