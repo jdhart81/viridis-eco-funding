@@ -1,11 +1,20 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-12)
 
 - Live on the Viridis fleet since 2026-11-07 at `https://mcp.viridisconservation.com/eco-funding/mcp` (free rail).
 - Fleet adapter: inside a fleet tree, tools are wrapped with `fleet_utils.mcp_errors.flag_error_results`, so error envelopes reach MCP clients with `isError` (fleet contract C4). Standalone this is a no-op. No change to any output or to `vef-method/0.1.0`.
 - `deploy/fleet/MOUNT.md` now records the shipped layout (`eco-funding-agent/`, no x402 catalog entry).
 - Registry name `io.github.jdhart81/eco-funding`, following the fleet convention (agent folder and mount name).
+
+Standing Ledger (schema `vef-ledger/0.1`). Additive: no valuation formula, constant or default changed, so `vef-method/0.1.0` and every existing receipt are unaffected.
+
+- `ledger/core.py`: integer rules for one node (ratchet, persistence vesting, gain ceiling) and for cover between nodes (like for like, in basin, never for an irreversible node).
+- `ledger/engine.py`: `simulate_ledger`, with rules L1-L7 asserted in every period, conservative settlement on the lower end of each reading's interval, and receipt readings that are verified, site-bound, period-bound and single-use.
+- `ledger/measures.py`: `distinct_complexity` (spatial redundancy discount, diagnostic), `replacement_periods_from_bound` (conjecture) and `flow_diagnostics` (Finn cycling index and Ulanowicz robustness).
+- `proofs/StandingLedger.lean`: Lean 4 (core only) proofs of L1-L7 for every history and every sequence of cover attempts; checked with Lean 4.36.0; axioms `propext` and `Quot.sound` only.
+- Sixth read-only MCP tool `simulate_ledger`; CLI `vef ledger`; example `examples/data/valley_ledger_SYNTHETIC.json`.
+- Invariant 8 and `tests/test_invariant_8_standing_ledger.py`.
 
 ## 0.1.0 (2026-11-07)
 
