@@ -7,7 +7,7 @@ directory. All logic lives in ``src/viridis_eco_funding`` (standard library only
 Standalone:  python adapters/mcp_server.py --serve      (stdio)
              python adapters/mcp_server.py               (prints describe + health)
 
-Five read-only tools; no money movement; the intelligence-bound term is a conjecture.
+Six read-only tools; no money movement; the intelligence-bound term is a conjecture.
 """
 from __future__ import annotations
 
@@ -87,8 +87,25 @@ async def simulate_pool(pool: Dict[str, Any],
 
 
 @mcp.tool(annotations=PURE)
+async def simulate_ledger(ledger: Dict[str, Any],
+                          readings: Optional[List[Dict[str, Any]]] = None,
+                          covers: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
+    """Simulate a Standing Ledger (schema vef-ledger/0.1) over nodes grouped in basins. A node
+    is any self-maintaining unit, ecological or economic, on one ledger. Standing complexity at
+    baseline is never assigned; gain is recognised only after it persists for the basin's
+    vesting periods. A node below its recognised level carries a shortfall, covered only by
+    recognised gain from the same basin and the same or a higher condition class, and never
+    when the node is irreversible. Each period: shortfall = applied cover + open obligation.
+    The integer rules are machine-checked in Lean 4. Complexity-hectares, not prices.
+    ACCOUNTING SIMULATION ONLY: nothing is held or moved; any real arrangement needs legal
+    review before money moves. Free rail."""
+    return await _run({"action": "simulate_ledger", "ledger": ledger, "readings": readings,
+                       "covers": covers})
+
+
+@mcp.tool(annotations=PURE)
 async def describe_method() -> Dict[str, Any]:
-    """Describe the method: formulas, constants, declared defaults, statuses, the seven
+    """Describe the method: formulas, constants, declared defaults, statuses, the
     invariants, citations and limits. Call first. Free rail."""
     return await _run({"action": "describe_method"})
 
