@@ -1,10 +1,10 @@
-"""MCP server: six read-only tools over stdio or Streamable HTTP.
+"""MCP server: seven read-only tools over stdio or Streamable HTTP.
 
     vef-mcp                                   # stdio (default)
     vef-mcp --transport streamable-http --host 127.0.0.1 --port 8765   # POST /mcp
 
 Tools: value_site, explain_valuation, verify_receipt, simulate_pool, simulate_ledger,
-describe_method.
+screen_claim, describe_method.
 All are read-only (Invariant 6): they compute, and at most read VergeCommon's public API
 with GET when the caller asks for a provenance binding. None writes anywhere, holds
 state between calls, or moves money (Invariant 5).
@@ -24,7 +24,8 @@ from .canonical import to_canonical_data, to_plain_json
 from .explain import describe_method as _describe_method
 from .explain import explain_valuation as _explain_valuation
 from .inputs import SiteInputError, normalize_site_inputs
-from .ledger import LEDGER_NOTICE, LedgerSpecError
+from .ledger import CLAIM_NOTICE, LEDGER_NOTICE, ClaimSpecError, LedgerSpecError
+from .ledger import screen_claim as _screen_claim
 from .ledger import simulate_ledger as _simulate_ledger
 from .pool import LEGAL_NOTICE, PoolSpecError
 from .pool import simulate_pool as _simulate_pool
@@ -34,7 +35,7 @@ from .fleet import INSTRUCTIONS
 from .vergecommon import ReadOnlyVergeCommonClient, VergeCommonError, fetch_and_bind
 
 TOOL_NAMES = ("value_site", "explain_valuation", "verify_receipt", "simulate_pool",
-              "simulate_ledger", "describe_method")
+              "simulate_ledger", "screen_claim", "describe_method")
 
 PURE = ToolAnnotations(title=None, read_only_hint=True, destructive_hint=False,
                        idempotent_hint=True, open_world_hint=False)
@@ -149,6 +150,22 @@ def build_server(client_factory: Any = _client_factory) -> MCPServer:
         try:
             return to_plain_json(_simulate_ledger(ledger, readings, covers))
         except LedgerSpecError as exc:
+            raise ToolInputError(str(exc)) from exc
+
+    @server.tool(
+        name="screen_claim",
+        description=(
+            "Screen a cover claim (schema vef-claim/0.1): may recognised gain at one node answer "
+            "for a loss at another under the Standing Ledger rules? It builds a two-node ledger "
+            "and runs it with and without the claimed cover, then reports same basin, like for "
+            "like, irreplaceable target, persisted gain (degrade-then-restore earns nothing) and "
+            "over-claiming, with a verdict, the admissible amount and the ledger rows behind each "
+            "finding. " + CLAIM_NOTICE),
+        annotations=PURE)
+    def screen_claim(claim: dict[str, Any]) -> dict[str, Any]:
+        try:
+            return to_plain_json(_screen_claim(claim))
+        except ClaimSpecError as exc:
             raise ToolInputError(str(exc)) from exc
 
     @server.tool(

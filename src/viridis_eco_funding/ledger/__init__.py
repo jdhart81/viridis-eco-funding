@@ -7,6 +7,7 @@ The integer rules in ``core.py`` are machine-checked in ``proofs/StandingLedger.
 from .engine import simulate_ledger
 from .measures import distinct_complexity, flow_diagnostics, replacement_periods_from_bound
 from .schema import LEDGER_NOTICE, LedgerSpecError, normalize_ledger
+from .screen import CLAIM_NOTICE, ClaimSpecError, screen_claim
 
-__all__ = ["LEDGER_NOTICE", "LedgerSpecError", "distinct_complexity", "flow_diagnostics",
-           "normalize_ledger", "replacement_periods_from_bound", "simulate_ledger"]
+__all__ = ["CLAIM_NOTICE", "ClaimSpecError", "LEDGER_NOTICE", "LedgerSpecError", "distinct_complexity", "flow_diagnostics",
+           "normalize_ledger", "replacement_periods_from_bound", "screen_claim", "simulate_ledger"]

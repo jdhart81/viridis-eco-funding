@@ -104,6 +104,17 @@ async def simulate_ledger(ledger: Dict[str, Any],
 
 
 @mcp.tool(annotations=PURE)
+async def screen_claim(claim: Dict[str, Any]) -> Dict[str, Any]:
+    """Screen a cover claim (schema vef-claim/0.1): may gain at one node answer for a loss at
+    another under the Standing Ledger rules? Builds a two-node ledger and runs it with and
+    without the claimed cover. Checks same basin, like for like, an irreplaceable target,
+    persisted gain (degrade-then-restore earns nothing) and over-claiming; gives a verdict,
+    the admissible amount and the ledger rows behind each finding. SCREENING ONLY: not an
+    audit, a rating or legal advice; readings are taken as given. Free rail."""
+    return await _run({"action": "screen_claim", "claim": claim})
+
+
+@mcp.tool(annotations=PURE)
 async def describe_method() -> Dict[str, Any]:
     """Describe the method: formulas, constants, declared defaults, statuses, the
     invariants, citations and limits. Call first. Free rail."""

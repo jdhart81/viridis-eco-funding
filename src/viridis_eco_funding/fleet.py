@@ -23,7 +23,7 @@ from .canonical import to_plain_json
 from .constants import CONJECTURE_LABEL, METHOD_VERSION
 from .explain import describe_method, explain_valuation
 from .inputs import SiteInputError, normalize_site_inputs
-from .ledger import LedgerSpecError, simulate_ledger
+from .ledger import ClaimSpecError, LedgerSpecError, screen_claim, simulate_ledger
 from .pool import LEGAL_NOTICE, PoolSpecError, simulate_pool
 from .receipt import make_receipt, verify_receipt
 from .vergecommon import ReadOnlyVergeCommonClient, VergeCommonError, fetch_and_bind
@@ -31,7 +31,7 @@ from .vergecommon import ReadOnlyVergeCommonClient, VergeCommonError, fetch_and_
 AGENT_NAME = "viridis-eco-funding"
 MOUNT = "eco-funding"
 ACTIONS = ("value_site", "explain_valuation", "verify_receipt", "simulate_pool", "simulate_ledger",
-           "describe_method")
+           "screen_claim", "describe_method")
 
 SEO = {
     "desc": ("Ecological complexity valuation for agents: D-Score x verified connected habitat "
@@ -49,7 +49,8 @@ INSTRUCTIONS = (
     "complexity-hectares), produces a reproducible receipt anyone can re-run, and simulates how "
     "a pledge pool with milestone and outcome-linked release rules would behave. simulate_ledger "
     "runs the Standing Ledger: standing complexity stays on the books and only net gain that "
-    "persists is recognised. Start with "
+    "persists is recognised; screen_claim checks whether one node's gain may answer for "
+    "another node's loss under those rules (screening only). Start with "
     "describe_method. Every tool is read-only. Outputs that use the intelligence bound are "
     "labelled 'conjecture'. Valuations are ecological measures, not prices. Simulations move no "
     "money; " + LEGAL_NOTICE + " VergeCommon public records are community-authored data, never "
@@ -144,7 +145,8 @@ class EcoFundingAgentCore:
             return _error("unknown_action", f"action must be one of {list(ACTIONS)}")
         try:
             return handler(payload)
-        except (SiteInputError, PoolSpecError, LedgerSpecError, VergeCommonError, ValueError) as exc:
+        except (SiteInputError, PoolSpecError, LedgerSpecError, ClaimSpecError, VergeCommonError,
+                ValueError) as exc:
             return _error("invalid_input", str(exc))
 
     # -- actions --------------------------------------------------------------------
@@ -205,6 +207,17 @@ class EcoFundingAgentCore:
                   "used."),
             _edge("regulatory-radar", "build_evidence_pack", "Use a balanced or unbalanced basin "
                   "as nature-related evidence when mapping TNFD/CSRD disclosure requirements."),
+        ])
+
+    def _do_screen_claim(self, payload: dict[str, Any]) -> dict[str, Any]:
+        out = to_plain_json(screen_claim(payload.get("claim")))
+        return _ok("screen_claim", out, [
+            _edge(MOUNT, "simulate_ledger", "Run the whole basin, not one pair: other gains and "
+                  "losses in the basin change what is left to cover."),
+            _edge(MOUNT, "value_site", "Replace hypothetical readings with dated receipts for "
+                  "each site, so the screen rests on reproducible measurements."),
+            _edge("regulatory-radar", "build_evidence_pack", "Use the findings as nature-related "
+                  "evidence when a disclosure relies on the claim."),
         ])
 
     def _do_describe_method(self, payload: dict[str, Any]) -> dict[str, Any]:
