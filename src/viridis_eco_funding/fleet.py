@@ -42,7 +42,6 @@ SEO = {
         "verify a reproducible ecological valuation receipt",
         "simulate milestone and outcome-linked releases for a conservation pledge pool",
         "D-Score biodiversity index for a woodland or hedgerow project",
-        "keep standing ecological complexity on the books with a like-for-like balancing ledger",
     ],
 }
 INSTRUCTIONS = (
